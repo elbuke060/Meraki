@@ -195,11 +195,15 @@ em { font-style: normal; }
 .shelf li:nth-child(5n) { --b: var(--green); --t: var(--ink); }
 /* Marca en los libros que ya tienen catálogo */
 .shelf .long { font-size: clamp(18px, 2vw, 26px); }
-.shelf a span { margin-bottom: 22px; }
-.shelf a i { position: absolute; bottom: 10px; left: 50%; width: 34px; height: 34px; margin-left: -17px; border-radius: 50%; background: var(--white); color: var(--navy); display: grid; place-items: center; font: 700 17px/1 var(--f-body); }
-@media (hover: hover) { .shelf a:hover { transform: translateY(-18px); } .shelf button:hover { transform: translateY(-6px); } }
+.shelf .ready span { margin-bottom: 22px; }
+.shelf .ready i { position: absolute; bottom: 10px; left: 50%; width: 34px; height: 34px; margin-left: -17px; border-radius: 50%; background: var(--white); color: var(--navy); display: grid; place-items: center; font: 700 17px/1 var(--f-body); }
+@media (hover: hover) { .shelf .ready:hover { transform: translateY(-18px); } .shelf button:not(.ready):hover { transform: translateY(-6px); } }
 .shelf a:active, .shelf button:active { transform: translateY(-4px); }
 .shelf-note { min-height: 28px; margin-top: 26px; font-weight: 600; color: var(--navy); }
+.shelf [aria-expanded="true"] { transform: translateY(-18px); }
+.shelf-picks { margin-bottom: 34px; scroll-margin-block: 110px; }
+.shelf-picks p { font: 700 24px/1.2 var(--f-display); color: var(--navy); margin-bottom: 16px; }
+.shelf-picks div { display: flex; flex-wrap: wrap; gap: 12px; }
 .ask { display: flex; align-items: center; justify-content: space-between; gap: 18px 32px; flex-wrap: wrap; margin-top: 18px; padding-top: 28px; border-top: 1px solid var(--line); }
 .ask p { color: var(--ink-soft); }
 .ask b { display: block; font: 700 24px/1.2 var(--f-display); color: var(--navy); margin-bottom: 4px; }
@@ -319,8 +323,8 @@ em { font-style: normal; }
   .shelf { grid-template-columns: repeat(4, 1fr); row-gap: 34px; }
   .shelf li { padding: 0 3px; border-bottom-width: 12px; }
   .shelf a, .shelf button { height: 220px; }
-  .shelf a i { width: 28px; height: 28px; margin-left: -14px; bottom: 12px; font-size: 14px; }
-  .shelf a span { margin-bottom: 14px; }
+  .shelf .ready i { width: 28px; height: 28px; margin-left: -14px; bottom: 12px; font-size: 14px; }
+  .shelf .ready span { margin-bottom: 14px; }
   .colegios::before, .footer::before { height: 36px; background-size: 480px 36px; }
   .contact-cards { grid-template-columns: 1fr; }
   .field-row { grid-template-columns: 1fr; }

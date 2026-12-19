@@ -180,34 +180,84 @@
 
   /* ---------- Estante: cada libro abre el catálogo de su editorial ---------- */
   function initShelf() {
-    var shelf = document.getElementById("shelf"), note = document.getElementById("shelfNote"), lead = document.getElementById("shelfLead");
+    var shelf = document.getElementById("shelf"), note = document.getElementById("shelfNote"), lead = document.getElementById("shelfLead"), picks = document.getElementById("shelfPicks");
     if (!shelf) return;
-    var files = window.CATALOGOS || {}, ready = 0;
+    var files = window.CATALOGOS || {}, ready = 0, open = null;
     var books = [].slice.call(shelf.querySelectorAll("[data-editorial]"));
 
-    books.forEach(function (li) {
-      var name = li.getAttribute("data-editorial"), file = (files[name] || "").trim(), btn = li.querySelector("button");
-      if (!btn) return;
-      if (!file) {
-        btn.setAttribute("aria-label", name + ": catálogo próximamente");
-        btn.addEventListener("click", function () { note.textContent = "El catálogo de " + name + " estará disponible pronto."; });
-        return;
-      }
-      ready++;
-      var a = document.createElement("a"), mark = document.createElement("i");
+    function link(file, label) {
+      var a = document.createElement("a");
       a.href = /^https?:\/\//i.test(file) ? file : "catalogos/" + encodeURIComponent(file);
       a.target = "_blank";
       a.rel = "noopener";
-      a.setAttribute("aria-label", "Abrir el catálogo de " + name);
-      mark.textContent = "\u2197";
-      mark.setAttribute("aria-hidden", "true");
+      a.setAttribute("aria-label", label);
+      return a;
+    }
+    function mark(el, sign) {
+      var i = document.createElement("i");
+      i.textContent = sign;
+      i.setAttribute("aria-hidden", "true");
+      el.classList.add("ready");
+      el.appendChild(i);
+    }
+    function closePicks() {
+      picks.hidden = true;
+      if (open) open.setAttribute("aria-expanded", "false");
+      open = null;
+    }
+    // Varios catálogos: el libro muestra las opciones debajo del estante
+    function showPicks(btn, name, list) {
+      var same = open === btn;
+      closePicks();
+      note.textContent = "";
+      if (same) return;
+      picks.textContent = "";
+      var title = document.createElement("p"), row = document.createElement("div");
+      title.textContent = "Catálogos de " + name;
+      list.forEach(function (c) {
+        var a = link(c[1], c[0] + ", catálogo de " + name);
+        a.className = "btn btn-ghost";
+        a.textContent = c[0] + " \u2197";
+        row.appendChild(a);
+      });
+      picks.appendChild(title);
+      picks.appendChild(row);
+      picks.hidden = false;
+      open = btn;
+      btn.setAttribute("aria-expanded", "true");
+      picks.scrollIntoView({ behavior: "smooth", block: "nearest" });
+    }
+
+    books.forEach(function (li) {
+      var name = li.getAttribute("data-editorial"), value = files[name] || "", btn = li.querySelector("button");
+      if (!btn) return;
+      if (typeof value === "object") {
+        var list = Object.keys(value).filter(function (k) { return value[k]; }).map(function (k) { return [k, value[k].trim()]; });
+        if (list.length) {
+          ready++;
+          mark(btn, "+");
+          btn.setAttribute("aria-label", "Ver los catálogos de " + name);
+          btn.setAttribute("aria-expanded", "false");
+          btn.setAttribute("aria-controls", "shelfPicks");
+          btn.addEventListener("click", function () { showPicks(btn, name, list); });
+          return;
+        }
+        value = "";
+      }
+      if (!value.trim()) {
+        btn.setAttribute("aria-label", name + ": catálogo próximamente");
+        btn.addEventListener("click", function () { closePicks(); note.textContent = "El catálogo de " + name + " estará disponible pronto."; });
+        return;
+      }
+      ready++;
+      var a = link(value.trim(), "Abrir el catálogo de " + name);
       a.appendChild(btn.querySelector("span"));
-      a.appendChild(mark);
+      mark(a, "\u2197");
       li.replaceChild(a, btn);
     });
     if (ready) lead.textContent = ready === books.length
       ? "Toca un libro para abrir el catálogo de esa editorial."
-      : "Toca un libro con flecha para abrir su catálogo. Iremos sumando los demás.";
+      : "Los libros marcados con un círculo ya tienen catálogo. Iremos sumando los demás.";
   }
 
   /* ---------- Abierto / cerrado (hora de Lima) ---------- */
