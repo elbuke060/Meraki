@@ -1,21 +1,27 @@
 /* =========================================================
    CATÁLOGOS DE GRUPO SALAZAR
    ---------------------------------------------------------
-   Para agregar un catálogo:
+   Para agregar el catálogo de una editorial:
    1. Sube el PDF a esta misma carpeta (catalogos).
       Usa un nombre sin espacios ni tildes: centauro-2027.pdf
-   2. Agrega un bloque como este dentro de la lista de abajo:
+   2. Escribe ese nombre entre las comillas de la editorial:
 
-      {
-        editorial: "Centauro",
-        titulo: "Catálogo 2027",
-        archivo: "centauro-2027.pdf",
-        portada: "centauro-2027.jpg"
-      },
+      "Centauro": "centauro-2027.pdf",
 
-   "portada" es opcional: una imagen que también va en esta carpeta.
-   Mientras la lista esté vacía, la web muestra "Próximamente".
+   También puedes pegar un enlace completo (https://...).
+   Si queda vacío (""), el libro avisa que el catálogo
+   estará disponible pronto.
    ========================================================= */
-window.CATALOGOS = [
-
-];
+window.CATALOGOS = {
+  "BECA":          "",
+  "Centauro":      "",
+  "Coveñas":       "",
+  "eBIO Libros":   "",
+  "Global Textos": "",
+  "Lumbreras":     "",
+  "Macmillan":     "",
+  "McGraw Hill":   "",
+  "San Pablo":     "",
+  "Ser y Educar":  "",
+  "Vicens Vives":  ""
+};

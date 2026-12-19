@@ -177,46 +177,36 @@ em { font-style: normal; }
 }
 
 /* ---------- EDITORIALES ---------- */
-.editoriales { background: var(--white); border-block: 1px solid var(--line); }
+.editoriales { background: var(--white); border-top: 1px solid var(--line); }
 .ed-head { display: grid; grid-template-columns: 1fr 1fr; gap: 20px 80px; align-items: end; margin-bottom: 56px; }
 .ed-head .eyebrow { grid-column: 1 / -1; margin-bottom: 0; }
 .ed-head .lead { margin-top: 0; }
 /* Estante: todos los libros miden lo mismo */
 .shelf { display: grid; grid-template-columns: repeat(12, 1fr); }
 .shelf li { padding: 0 4px; border-bottom: 16px solid #d9b98c; box-shadow: 0 5px 0 #b9935f; }
-.shelf a { display: grid; place-items: center; height: 330px; border-radius: 6px 6px 0 0; background: var(--b, var(--navy)); color: var(--t, #fff); text-decoration: none; position: relative; transition: transform .45s var(--ease-out); }
-.shelf a::before, .shelf a::after { content: ""; position: absolute; left: 0; right: 0; height: 10px; border-block: 2px solid currentColor; opacity: .4; }
-.shelf a::before { top: 22px; }
-.shelf a::after { bottom: 22px; }
+.shelf a, .shelf button { width: 100%; border: 0; padding: 0; cursor: pointer; display: grid; place-items: center; height: 330px; border-radius: 6px 6px 0 0; background: var(--b, var(--navy)); color: var(--t, #fff); text-decoration: none; position: relative; transition: transform .45s var(--ease-out); }
+.shelf a::before, .shelf a::after, .shelf button::before, .shelf button::after { content: ""; position: absolute; left: 0; right: 0; height: 10px; border-block: 2px solid currentColor; opacity: .4; }
+.shelf a::before, .shelf button::before { top: 22px; }
+.shelf a::after, .shelf button::after { bottom: 22px; }
 .shelf span { writing-mode: vertical-rl; transform: rotate(180deg); font: 700 clamp(20px, 2.1vw, 28px)/1 var(--f-display); letter-spacing: -.01em; white-space: nowrap; }
 .shelf li:nth-child(5n+2) { --b: var(--red); }
 .shelf li:nth-child(5n+3) { --b: #f2c14e; --t: var(--ink); }
 .shelf li:nth-child(5n+4) { --b: #3a6fa8; }
 .shelf li:nth-child(5n) { --b: var(--green); --t: var(--ink); }
-.shelf li.other { --b: transparent; --t: var(--navy); }
-.shelf .other a { border: 2px dashed rgba(31, 58, 99, .45); border-bottom: 0; }
-.shelf .other a::before, .shelf .other a::after { display: none; }
-@media (hover: hover) { .shelf a:hover { transform: translateY(-18px); } }
-.shelf a:active { transform: translateY(-10px); }
+/* Marca en los libros que ya tienen catálogo */
+.shelf a i { position: absolute; bottom: 46px; left: 50%; width: 34px; height: 34px; margin-left: -17px; border-radius: 50%; background: var(--white); color: var(--navy); display: grid; place-items: center; font: 700 17px/1 var(--f-body); }
+.shelf .pencils { display: flex; align-items: flex-end; justify-content: center; gap: 5px; }
+.pencils i { width: 14px; height: 190px; background: linear-gradient(var(--navy) 0 12px, #ecd0a4 12px 30px, var(--c) 30px); clip-path: polygon(50% 0, 100% 30px, 100% 100%, 0 100%, 0 30px); --c: #f2c14e; }
+.pencils i:nth-child(2) { height: 230px; --c: var(--red); }
+.pencils i:nth-child(3) { height: 160px; --c: var(--green); }
+@media (hover: hover) { .shelf a:hover { transform: translateY(-18px); } .shelf button:hover { transform: translateY(-6px); } }
+.shelf a:active, .shelf button:active { transform: translateY(-4px); }
+.shelf-note { min-height: 28px; margin-top: 26px; font-weight: 600; color: var(--navy); }
+.ask { display: flex; align-items: center; justify-content: space-between; gap: 18px 32px; flex-wrap: wrap; margin-top: 18px; padding-top: 28px; border-top: 1px solid var(--line); }
+.ask p { color: var(--ink-soft); }
+.ask b { display: block; font: 700 24px/1.2 var(--f-display); color: var(--navy); margin-bottom: 4px; }
 
-/* ---------- CATÁLOGOS ---------- */
-.cat-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); gap: 22px; }
-.cat-grid[hidden], .cat-empty[hidden] { display: none; }
-.cat-grid a { display: flex; flex-direction: column; height: 100%; background: var(--white); border: 1px solid var(--line); border-radius: var(--r); overflow: hidden; text-decoration: none; transition: transform .45s var(--ease-out), border-color .3s; }
-.cat-cover { aspect-ratio: 3 / 4; background: var(--navy); color: #fff; display: grid; place-items: center; padding: 20px; text-align: center; font: 800 28px/1.05 var(--f-display); overflow: hidden; }
-.cat-cover.has-img { padding: 0; }
-.cat-cover img { width: 100%; height: 100%; object-fit: cover; }
-.cat-info { padding: 18px 20px 20px; display: flex; flex-direction: column; gap: 4px; }
-.cat-info b { font: 700 20px/1.15 var(--f-display); color: var(--navy); }
-.cat-info span { font-size: 15px; color: var(--ink-soft); }
-.cat-info .cat-go { color: var(--red); font-weight: 600; margin-top: 8px; }
-@media (hover: hover) { .cat-grid a:hover { transform: translateY(-5px); border-color: var(--red); } }
-.cat-empty { display: flex; align-items: center; justify-content: space-between; gap: 24px 40px; flex-wrap: wrap; padding: clamp(26px, 4vw, 44px); border: 2px dashed rgba(31, 58, 99, .28); border-radius: var(--r); }
-.cat-empty h3 { font-size: 28px; color: var(--navy); margin-bottom: 8px; }
-.cat-empty p { color: var(--ink-soft); max-width: 48ch; }
-
-/* ---------- COLEGIOS ---------- */
-.catalogos, .cotiza { padding-bottom: calc(clamp(80px, 11vw, 140px) + 50px); }
+.editoriales, .cotiza { padding-bottom: calc(clamp(80px, 11vw, 140px) + 50px); }
 .colegios { background: var(--navy); color: #fff; }
 /* Uniones de cuadritos */
 .colegios::before, .footer::before { content: ""; position: absolute; left: 0; right: 0; bottom: 100%; height: 60px; margin-bottom: -1px; background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 3' shape-rendering='crispEdges'%3E%3Cpath fill='%231f3a63' d='M1 0h1v1h-1zM3 0h1v1h-1zM6 0h1v1h-1zM8 0h1v1h-1zM10 0h1v1h-1zM11 0h1v1h-1zM14 0h1v1h-1zM21 0h1v1h-1zM24 0h1v1h-1zM25 0h1v1h-1zM33 0h1v1h-1zM34 0h1v1h-1zM1 1h1v1h-1zM4 1h1v1h-1zM9 1h1v1h-1zM11 1h1v1h-1zM12 1h1v1h-1zM14 1h1v1h-1zM16 1h1v1h-1zM21 1h1v1h-1zM30 1h1v1h-1zM35 1h1v1h-1zM36 1h1v1h-1zM38 1h1v1h-1zM0 2h1v1h-1zM1 2h1v1h-1zM2 2h1v1h-1zM3 2h1v1h-1zM4 2h1v1h-1zM5 2h1v1h-1zM6 2h1v1h-1zM8 2h1v1h-1zM9 2h1v1h-1zM10 2h1v1h-1zM14 2h1v1h-1zM15 2h1v1h-1zM16 2h1v1h-1zM19 2h1v1h-1zM20 2h1v1h-1zM21 2h1v1h-1zM22 2h1v1h-1zM23 2h1v1h-1zM24 2h1v1h-1zM25 2h1v1h-1zM26 2h1v1h-1zM27 2h1v1h-1zM28 2h1v1h-1zM29 2h1v1h-1zM31 2h1v1h-1zM32 2h1v1h-1zM33 2h1v1h-1zM34 2h1v1h-1zM35 2h1v1h-1zM37 2h1v1h-1z'/%3E%3C/svg%3E") repeat-x 0 100% / 800px 60px; pointer-events: none; }
@@ -301,7 +291,7 @@ em { font-style: normal; }
   .hero-visual { max-width: 520px; margin: 30px auto 0; width: 100%; }
   .levels { grid-template-columns: 1fr 1fr; }
   .shelf { grid-template-columns: repeat(6, 1fr); row-gap: 34px; }
-  .shelf a { height: 270px; }
+  .shelf a, .shelf button { height: 270px; }
   .footer-grid { grid-template-columns: 1fr 1fr; }
   .footer-grid > div:first-child { grid-column: 1 / -1; }
 }
@@ -329,7 +319,12 @@ em { font-style: normal; }
   .levels { grid-template-columns: 1fr; }
   .level-n { margin-bottom: 22px; }
   .shelf li { padding: 0 2px; border-bottom-width: 12px; }
-  .shelf a { height: 220px; }
+  .shelf a, .shelf button { height: 220px; }
+  .shelf a i { width: 28px; height: 28px; margin-left: -14px; bottom: 13px; font-size: 14px; }
+  .shelf a span { margin-bottom: 14px; }
+  .pencils i { width: 10px; height: 120px; }
+  .pencils i:nth-child(2) { height: 150px; }
+  .pencils i:nth-child(3) { height: 100px; }
   .colegios::before, .footer::before { height: 36px; background-size: 480px 36px; }
   .contact-cards { grid-template-columns: 1fr; }
   .field-row { grid-template-columns: 1fr; }

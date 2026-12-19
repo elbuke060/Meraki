@@ -178,44 +178,36 @@
     setTimeout(draw, 350);
   }
 
-  /* ---------- Catálogos (lista en catalogos/catalogos.js) ---------- */
-  function initCatalogs() {
-    var grid = document.getElementById("catGrid"), empty = document.getElementById("catEmpty");
-    var list = (window.CATALOGOS || []).filter(function (c) { return c && c.archivo; });
-    if (!grid || !list.length || grid.children.length) return;
+  /* ---------- Estante: cada libro abre el catálogo de su editorial ---------- */
+  function initShelf() {
+    var shelf = document.getElementById("shelf"), note = document.getElementById("shelfNote"), lead = document.getElementById("shelfLead");
+    if (!shelf) return;
+    var files = window.CATALOGOS || {}, ready = 0;
+    var books = [].slice.call(shelf.querySelectorAll("[data-editorial]"));
 
-    function text(tag, cls, value) {
-      var n = document.createElement(tag);
-      if (cls) n.className = cls;
-      n.textContent = value;
-      return n;
-    }
-    list.forEach(function (c) {
-      var li = document.createElement("li"), a = document.createElement("a");
-      a.href = "catalogos/" + encodeURIComponent(c.archivo);
+    books.forEach(function (li) {
+      var name = li.getAttribute("data-editorial"), file = (files[name] || "").trim(), btn = li.querySelector("button");
+      if (!btn) return;
+      if (!file) {
+        btn.setAttribute("aria-label", name + ": catálogo próximamente");
+        btn.addEventListener("click", function () { note.textContent = "El catálogo de " + name + " estará disponible pronto."; });
+        return;
+      }
+      ready++;
+      var a = document.createElement("a"), mark = document.createElement("i");
+      a.href = /^https?:\/\//i.test(file) ? file : "catalogos/" + encodeURIComponent(file);
       a.target = "_blank";
       a.rel = "noopener";
-      var cover = text("div", "cat-cover", c.portada ? "" : c.editorial || "Catálogo");
-      if (c.portada) {
-        var img = document.createElement("img");
-        img.src = "catalogos/" + encodeURIComponent(c.portada);
-        img.alt = "";
-        img.loading = "lazy";
-        img.onerror = function () { cover.classList.remove("has-img"); cover.textContent = c.editorial || "Catálogo"; };
-        cover.classList.add("has-img");
-        cover.appendChild(img);
-      }
-      var info = text("div", "cat-info", "");
-      info.appendChild(text("b", "", c.editorial || "Catálogo"));
-      if (c.titulo) info.appendChild(text("span", "", c.titulo));
-      info.appendChild(text("span", "cat-go", "Ver catálogo"));
-      a.appendChild(cover);
-      a.appendChild(info);
-      li.appendChild(a);
-      grid.appendChild(li);
+      a.setAttribute("aria-label", "Abrir el catálogo de " + name);
+      mark.textContent = "\u2197";
+      mark.setAttribute("aria-hidden", "true");
+      a.appendChild(btn.querySelector("span"));
+      a.appendChild(mark);
+      li.replaceChild(a, btn);
     });
-    grid.hidden = false;
-    empty.hidden = true;
+    if (ready) lead.textContent = ready === books.length
+      ? "Toca un libro para abrir el catálogo de esa editorial."
+      : "Toca un libro con flecha para abrir su catálogo. Iremos sumando los demás.";
   }
 
   /* ---------- Abierto / cerrado (hora de Lima) ---------- */
@@ -326,7 +318,7 @@
     safe(initNav, "nav");
     safe(initReveal, "reveal");
     safe(initSheet, "sheet");
-    safe(initCatalogs, "catalogs");
+    safe(initShelf, "shelf");
     safe(initStatus, "status");
     safe(initForms, "forms");
     safe(initYear, "year");
