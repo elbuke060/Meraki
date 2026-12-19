@@ -213,9 +213,10 @@
       if (same) return;
       picks.textContent = "";
       var title = document.createElement("p"), row = document.createElement("div");
-      title.textContent = "Catálogos de " + name;
+      var videos = list.every(function (c) { return /\.mp4$/i.test(c[1]); });
+      title.textContent = (videos ? "Videos de " : "Catálogos de ") + name;
       list.forEach(function (c) {
-        var a = link(c[1], c[0] + ", catálogo de " + name);
+        var a = link(c[1], c[0] + ", " + name);
         a.className = "btn";
         a.textContent = c[0] + " \u2197";
         row.appendChild(a);

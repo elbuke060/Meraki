@@ -182,23 +182,27 @@ em { font-style: normal; }
 .ed-head .eyebrow { grid-column: 1 / -1; margin-bottom: 0; }
 .ed-head .lead { margin-top: 0; }
 /* Estante: todos los libros miden lo mismo */
-.shelf { display: grid; grid-template-columns: repeat(12, 1fr); }
+.shelf { display: grid; grid-template-columns: repeat(14, 1fr); }
 .shelf li { padding: 0 4px; border-bottom: 16px solid #d9b98c; box-shadow: 0 5px 0 #b9935f; }
 .shelf a, .shelf button { width: 100%; border: 0; padding: 0; cursor: pointer; display: grid; place-items: center; height: 330px; border-radius: 6px 6px 0 0; background: var(--b, var(--navy)); color: var(--t, #fff); text-decoration: none; position: relative; transition: transform .45s var(--ease-out); }
 .shelf a::before, .shelf a::after, .shelf button::before, .shelf button::after { content: ""; position: absolute; left: 0; right: 0; height: 10px; border-block: 2px solid currentColor; opacity: .4; }
 .shelf a::before, .shelf button::before { top: 22px; }
 .shelf a::after, .shelf button::after { bottom: 22px; }
-.shelf span { writing-mode: vertical-rl; transform: rotate(180deg); font: 700 clamp(22px, 2.3vw, 30px)/1.05 var(--f-display); letter-spacing: -.01em; white-space: nowrap; text-align: center; }
+.shelf span { writing-mode: vertical-rl; transform: rotate(180deg); font: 700 clamp(22px, 2.1vw, 28px)/1.05 var(--f-display); letter-spacing: -.01em; white-space: nowrap; text-align: center; }
 .shelf li:nth-child(5n+2) { --b: var(--red); }
 .shelf li:nth-child(5n+3) { --b: #f2c14e; --t: var(--ink); }
 .shelf li:nth-child(5n+4) { --b: #3a6fa8; }
 .shelf li:nth-child(5n) { --b: var(--green); --t: var(--ink); }
 /* Marca en los libros que ya tienen catálogo */
-.shelf .long { font-size: clamp(18px, 2vw, 26px); }
+.shelf .long { font-size: clamp(18px, 1.8vw, 24px); }
 .shelf .ready span { margin-bottom: 22px; }
 .shelf .ready i { position: absolute; bottom: 10px; left: 50%; width: 34px; height: 34px; margin-left: -17px; border-radius: 50%; background: var(--white); color: var(--navy); display: grid; place-items: center; font: 700 17px/1 var(--f-body); }
 @media (hover: hover) { .shelf .ready:hover { transform: translateY(-18px); } .shelf button:not(.ready):hover { transform: translateY(-6px); } }
 .shelf a:active, .shelf button:active { transform: translateY(-4px); }
+.shelf .pencils { display: flex; align-items: flex-end; justify-content: center; gap: 5px; }
+.pencils i { width: 14px; height: 190px; background: linear-gradient(var(--navy) 0 12px, #ecd0a4 12px 30px, var(--c) 30px); clip-path: polygon(50% 0, 100% 30px, 100% 100%, 0 100%, 0 30px); --c: #f2c14e; }
+.pencils i:nth-child(2) { height: 230px; --c: var(--red); }
+.pencils i:nth-child(3) { height: 160px; --c: var(--green); }
 .shelf-note { min-height: 28px; margin-top: 26px; font-weight: 600; color: var(--navy); }
 .shelf [aria-expanded="true"] { transform: translateY(-18px); }
 .shelf-picks { margin-bottom: 34px; padding: 28px 32px 32px; border-radius: 18px; scroll-margin-block: 110px; animation: picks-in .35s var(--ease-out); }
@@ -295,7 +299,7 @@ em { font-style: normal; }
   .hero { min-height: auto; padding-top: calc(var(--nav-h) + 36px); }
   .hero-visual { max-width: 520px; margin: 30px auto 0; width: 100%; }
   .levels { grid-template-columns: 1fr 1fr; }
-  .shelf { grid-template-columns: repeat(6, 1fr); row-gap: 34px; }
+  .shelf { grid-template-columns: repeat(7, 1fr); row-gap: 34px; }
   .shelf a, .shelf button { height: 270px; }
   .footer-grid { grid-template-columns: 1fr 1fr; }
   .footer-grid > div:first-child { grid-column: 1 / -1; }
@@ -329,6 +333,10 @@ em { font-style: normal; }
   .shelf .ready i { width: 28px; height: 28px; margin-left: -14px; bottom: 12px; font-size: 14px; }
   .shelf .ready span { margin-bottom: 14px; }
   .shelf-picks { padding: 22px 20px 24px; }
+  .shelf .pencils { grid-column: span 3; gap: 8px; }
+  .pencils i { height: 130px; }
+  .pencils i:nth-child(2) { height: 165px; }
+  .pencils i:nth-child(3) { height: 105px; }
   .colegios::before, .footer::before { height: 36px; background-size: 480px 36px; }
   .contact-cards { grid-template-columns: 1fr; }
   .field-row { grid-template-columns: 1fr; }
