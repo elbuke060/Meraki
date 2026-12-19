@@ -13,11 +13,16 @@
    estará disponible pronto.
    ========================================================= */
 window.CATALOGOS = {
-  "Centauro":      "",
-  "Coveñas":       "",
-  "eBIO Libros":   "",
-  "Lumbreras":     "",
-  "Macmillan":     "",
-  "Ser y Educar":  "",
-  "Vicens Vives":  ""
+  "Books & Co.":          "",
+  "Centauro":             "",
+  "Coveñas":              "",
+  "Crecer":               "",
+  "eBIO Libros":          "",
+  "Lumbreras":            "",
+  "Macmillan":            "",
+  "Penguin Random House": "",
+  "Salesiana":            "",
+  "Scholastic":           "",
+  "Ser y Educar":         "",
+  "Vicens Vives":         ""
 };
