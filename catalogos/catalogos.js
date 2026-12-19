@@ -48,6 +48,7 @@ window.CATALOGOS = {
   "Vicens Vives": {
     "Literatura primaria":   "https://drive.google.com/file/d/1GotyN3SdMAgVnKZY0l53fVPLuM2F4odQ/view",
     "Literatura secundaria": "https://drive.google.com/file/d/1E2hq1L1PzilGQqiAq5M8cNihF4CMNcVN/view",
+    "Bachillerato Internacional": "vicens-vives-bachillerato-internacional.pdf",
     "Comunidad Zoom":        "https://drive.google.com/file/d/1zctAO1QI9GF8MK-9VtEfdQ-dlDMAdJXz/view",
     "Prisma":                "https://drive.google.com/file/d/1hs5Bmq7fRNTMN-UqvBM9YC-SodLxaUL8/view",
     "Tuhatt":                "https://drive.google.com/file/d/1s2vka7ZrapQty-tkKwpkZDqs4hxQsGdK/view",
