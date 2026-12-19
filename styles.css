@@ -107,7 +107,9 @@ em { font-style: normal; }
 .brand-mark path { fill: none; stroke: var(--red); stroke-width: 7; stroke-linejoin: miter; }
 .brand-mark circle { fill: var(--orange); }
 .brand-word { display: flex; flex-direction: column; font-family: var(--f-display); font-weight: 800; font-size: 17px; line-height: .92; letter-spacing: .01em; text-transform: uppercase; }
+.brand-word small { font: 600 11px/1 var(--f-body); letter-spacing: 0; text-transform: none; color: var(--red); margin-top: 5px; white-space: nowrap; }
 .brand-light { color: #fff; }
+.brand-light .brand-word small { color: rgba(255, 255, 255, .78); }
 .nav-links { display: flex; align-items: center; gap: 28px; }
 .nav-links a { text-decoration: none; font-weight: 500; font-size: 15px; color: var(--ink); position: relative; }
 .nav-links a:not(.nav-cta)::after { content: ""; position: absolute; left: 0; right: 0; bottom: -4px; height: 2px; background: var(--red); transform: scaleX(0); transform-origin: right; transition: transform .35s var(--ease-out); }
@@ -237,6 +239,8 @@ em { font-style: normal; }
 .hours .is-today dt::after { content: "hoy"; font: 600 22px/1 var(--f-hand); color: var(--red); margin-left: 10px; }
 .pay ul { display: flex; flex-wrap: wrap; gap: 10px; }
 .pay li { padding: 9px 16px; border-radius: 999px; background: var(--white); border: 1px solid var(--line); font-weight: 500; font-size: 15px; }
+.pay li b { color: var(--red); margin-left: 4px; }
+.pay-note { margin-top: 14px; font-size: 15px; color: var(--ink-soft); }
 .visit-side { display: flex; flex-direction: column; gap: 18px; }
 .map { position: relative; border-radius: var(--r); overflow: hidden; border: 1px solid var(--line); background: var(--paper-2); aspect-ratio: 16 / 11; }
 .map iframe { position: absolute; inset: 0; width: 100%; height: 100%; border: 0; filter: saturate(.85); }
