@@ -216,12 +216,16 @@
       title.textContent = "Catálogos de " + name;
       list.forEach(function (c) {
         var a = link(c[1], c[0] + ", catálogo de " + name);
-        a.className = "btn btn-ghost";
+        a.className = "btn";
         a.textContent = c[0] + " \u2197";
         row.appendChild(a);
       });
       picks.appendChild(title);
       picks.appendChild(row);
+      // el panel toma el color del libro abierto
+      var look = getComputedStyle(btn);
+      picks.style.backgroundColor = look.backgroundColor;
+      picks.style.color = look.color;
       picks.hidden = false;
       open = btn;
       btn.setAttribute("aria-expanded", "true");

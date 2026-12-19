@@ -201,9 +201,12 @@ em { font-style: normal; }
 .shelf a:active, .shelf button:active { transform: translateY(-4px); }
 .shelf-note { min-height: 28px; margin-top: 26px; font-weight: 600; color: var(--navy); }
 .shelf [aria-expanded="true"] { transform: translateY(-18px); }
-.shelf-picks { margin-bottom: 34px; scroll-margin-block: 110px; }
-.shelf-picks p { font: 700 24px/1.2 var(--f-display); color: var(--navy); margin-bottom: 16px; }
+.shelf-picks { margin-bottom: 34px; padding: 28px 32px 32px; border-radius: 18px; scroll-margin-block: 110px; animation: picks-in .35s var(--ease-out); }
+.shelf-picks p { font: 700 26px/1.2 var(--f-display); margin-bottom: 18px; }
 .shelf-picks div { display: flex; flex-wrap: wrap; gap: 12px; }
+.shelf-picks .btn { background: var(--white); color: var(--navy); }
+@media (hover: hover) { .shelf-picks .btn:hover { background: var(--navy); color: #fff; } }
+@keyframes picks-in { from { opacity: 0; transform: translateY(-10px); } }
 .ask { display: flex; align-items: center; justify-content: space-between; gap: 18px 32px; flex-wrap: wrap; margin-top: 18px; padding-top: 28px; border-top: 1px solid var(--line); }
 .ask p { color: var(--ink-soft); }
 .ask b { display: block; font: 700 24px/1.2 var(--f-display); color: var(--navy); margin-bottom: 4px; }
@@ -325,6 +328,7 @@ em { font-style: normal; }
   .shelf a, .shelf button { height: 220px; }
   .shelf .ready i { width: 28px; height: 28px; margin-left: -14px; bottom: 12px; font-size: 14px; }
   .shelf .ready span { margin-bottom: 14px; }
+  .shelf-picks { padding: 22px 20px 24px; }
   .colegios::before, .footer::before { height: 36px; background-size: 480px 36px; }
   .contact-cards { grid-template-columns: 1fr; }
   .field-row { grid-template-columns: 1fr; }
