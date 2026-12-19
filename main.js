@@ -69,26 +69,113 @@
     }, 6000);
   }
 
-  /* ---------- Contadores ---------- */
-  function initCount() {
-    var els = document.querySelectorAll("[data-count]");
-    if (!els.length || !("IntersectionObserver" in window)) return;
-    var io = new IntersectionObserver(function (entries) {
-      entries.forEach(function (en) {
-        if (!en.isIntersecting) return;
-        io.unobserve(en.target);
-        var el = en.target, to = parseInt(el.getAttribute("data-count"), 10), t0 = null, dur = 1100;
-        function step(t) {
-          if (!t0) t0 = t;
-          var p = Math.min((t - t0) / dur, 1), e = 1 - Math.pow(1 - p, 3);
-          el.textContent = String(Math.round(to * e));
-          if (p < 1) requestAnimationFrame(step);
-        }
-        el.textContent = "0";
-        requestAnimationFrame(step);
+  /* ---------- Hoja cuadriculada: se pinta sola y se puede pintar ---------- */
+  var INK = { n: "#1f3a63", r: "#e2262b", y: "#f2c14e", o: "#f39324", g: "#8fd14f", b: "#a9cbee", t: "#ecd0a4", w: "#ffffff" };
+  var DRAWINGS = [
+    { name: "el Misti", rows: [
+      "..................",
+      ".............yy...",
+      "............yyyy..",
+      "............yyyy..",
+      ".......bb....yy...",
+      "......bbbb........",
+      "......bbbbb.......",
+      ".....bbnbbbn......",
+      "....nbnnbnnnn.....",
+      "....nnnnnnnnn.....",
+      "...nnnnnnnnnnn....",
+      "..nnnnnnnnnnnnn...",
+      ".nnnnnnnnnnnnnnn..",
+      "nnnnnnnnnnnnnnnnn.",
+      "gggggggggggggggggg",
+      "ggrgggggygggggrggg",
+      "gggggrggggggyggggg",
+      "gggggggggggggggggg"
+    ] },
+    { name: "un libro abierto", rows: [
+      "..................",
+      "..................",
+      "..................",
+      "..rrrrrr..rrrrrr..",
+      ".rwwwwwwrrwwwwwwr.",
+      ".rwnnnnwrrwyyyywr.",
+      ".rwwwwwwrrwyyyywr.",
+      ".rwnnnnwrrwyyyywr.",
+      ".rwwwwwwrrwwwwwwr.",
+      ".rwnnnnwrrwnnnnwr.",
+      ".rwwwwwwrrwwwwwwr.",
+      ".rwnnnwwrrwnnnwwr.",
+      ".rwwwwwwrrwwwwwwr.",
+      ".rrrrrrwrrwrrrrrr.",
+      ".......rrrr.......",
+      "..................",
+      "..................",
+      ".................."
+    ] },
+    { name: "un lápiz", rows: [
+      "..................",
+      "..............r...",
+      ".............rrr..",
+      "............rrrrr.",
+      "...........bbrrr..",
+      "..........yybbr...",
+      ".........yyoyb....",
+      "........yyoyy.....",
+      ".......yyoyy......",
+      "......yyoyy.......",
+      ".....yyoyy........",
+      "....yyoyy.........",
+      "...ttoyy..........",
+      "...ttty...........",
+      "..nttt............",
+      "..nn..............",
+      "..................",
+      ".................."
+    ] }
+  ];
+
+  function initSheet() {
+    var grid = document.getElementById("sheetGrid"), next = document.getElementById("sheetNext");
+    if (!grid || grid.children.length) return;
+    var size = 18, cells = [], current = 0, brush = 0, colors = ["r", "y", "n", "g", "o"];
+    var calm = matchMedia("(prefers-reduced-motion: reduce)").matches;
+    for (var i = 0; i < size * size; i++) cells.push(grid.appendChild(document.createElement("i")));
+
+    function draw() {
+      var d = DRAWINGS[current];
+      cells.forEach(function (c, i) {
+        var x = i % size, y = Math.floor(i / size), ink = INK[d.rows[y].charAt(x)];
+        // se pinta de abajo hacia arriba, con un poco de desorden
+        c.style.setProperty("--d", calm ? "0s" : ((size - y) * 0.06 + Math.random() * 0.35).toFixed(2) + "s");
+        if (ink) c.style.setProperty("--c", ink);
+        c.classList.toggle("on", !!ink);
       });
-    }, { threshold: 0.05 });
-    [].forEach.call(els, function (el) { io.observe(el); });
+      grid.setAttribute("aria-label", "Dibujo a cuadritos de " + d.name);
+    }
+    function paint(c) {
+      if (!c || c.parentNode !== grid) return;
+      c.style.setProperty("--d", "0s");
+      c.style.setProperty("--c", INK[colors[brush]]);
+      c.classList.add("on");
+    }
+    // clic o toque pinta un cuadrito; con el mouse también se puede arrastrar
+    var last = null;
+    grid.addEventListener("pointerdown", function (e) {
+      if (e.pointerType !== "mouse" || e.button !== 0) return;
+      e.preventDefault();
+      last = { x: e.clientX, y: e.clientY };
+      paint(e.target);
+    });
+    grid.addEventListener("pointermove", function (e) {
+      if (e.pointerType !== "mouse" || e.buttons !== 1 || !last) { last = null; return; }
+      // rellena el tramo entre dos posiciones para no dejar huecos
+      var dx = e.clientX - last.x, dy = e.clientY - last.y, n = Math.ceil(Math.hypot(dx, dy) / 8) || 1;
+      for (var k = 1; k <= n; k++) paint(document.elementFromPoint(last.x + dx * k / n, last.y + dy * k / n));
+      last = { x: e.clientX, y: e.clientY };
+    });
+    grid.addEventListener("click", function (e) { paint(e.target); brush = (brush + 1) % colors.length; });
+    next.addEventListener("click", function () { current = (current + 1) % DRAWINGS.length; draw(); });
+    setTimeout(draw, 350);
   }
 
   /* ---------- Catálogos (lista en catalogos/catalogos.js) ---------- */
@@ -238,7 +325,7 @@
   function boot() {
     safe(initNav, "nav");
     safe(initReveal, "reveal");
-    safe(initCount, "count");
+    safe(initSheet, "sheet");
     safe(initCatalogs, "catalogs");
     safe(initStatus, "status");
     safe(initForms, "forms");
