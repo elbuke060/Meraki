@@ -182,13 +182,13 @@ em { font-style: normal; }
 .ed-head .eyebrow { grid-column: 1 / -1; margin-bottom: 0; }
 .ed-head .lead { margin-top: 0; }
 /* Estante: todos los libros miden lo mismo */
-.shelf { display: grid; grid-template-columns: repeat(12, 1fr); }
+.shelf { display: grid; grid-template-columns: repeat(8, 1fr); }
 .shelf li { padding: 0 4px; border-bottom: 16px solid #d9b98c; box-shadow: 0 5px 0 #b9935f; }
 .shelf a, .shelf button { width: 100%; border: 0; padding: 0; cursor: pointer; display: grid; place-items: center; height: 330px; border-radius: 6px 6px 0 0; background: var(--b, var(--navy)); color: var(--t, #fff); text-decoration: none; position: relative; transition: transform .45s var(--ease-out); }
 .shelf a::before, .shelf a::after, .shelf button::before, .shelf button::after { content: ""; position: absolute; left: 0; right: 0; height: 10px; border-block: 2px solid currentColor; opacity: .4; }
 .shelf a::before, .shelf button::before { top: 22px; }
 .shelf a::after, .shelf button::after { bottom: 22px; }
-.shelf span { writing-mode: vertical-rl; transform: rotate(180deg); font: 700 clamp(20px, 2.1vw, 28px)/1 var(--f-display); letter-spacing: -.01em; white-space: nowrap; }
+.shelf span { writing-mode: vertical-rl; transform: rotate(180deg); font: 700 clamp(24px, 2.8vw, 36px)/1 var(--f-display); letter-spacing: -.01em; white-space: nowrap; }
 .shelf li:nth-child(5n+2) { --b: var(--red); }
 .shelf li:nth-child(5n+3) { --b: #f2c14e; --t: var(--ink); }
 .shelf li:nth-child(5n+4) { --b: #3a6fa8; }
@@ -290,7 +290,6 @@ em { font-style: normal; }
   .hero { min-height: auto; padding-top: calc(var(--nav-h) + 36px); }
   .hero-visual { max-width: 520px; margin: 30px auto 0; width: 100%; }
   .levels { grid-template-columns: 1fr 1fr; }
-  .shelf { grid-template-columns: repeat(6, 1fr); row-gap: 34px; }
   .shelf a, .shelf button { height: 270px; }
   .footer-grid { grid-template-columns: 1fr 1fr; }
   .footer-grid > div:first-child { grid-column: 1 / -1; }
@@ -318,7 +317,8 @@ em { font-style: normal; }
   .sheet::after { left: 8px; }
   .levels { grid-template-columns: 1fr; }
   .level-n { margin-bottom: 22px; }
-  .shelf li { padding: 0 2px; border-bottom-width: 12px; }
+  .shelf { grid-template-columns: repeat(4, 1fr); row-gap: 34px; }
+  .shelf li { padding: 0 3px; border-bottom-width: 12px; }
   .shelf a, .shelf button { height: 220px; }
   .shelf a i { width: 28px; height: 28px; margin-left: -14px; bottom: 13px; font-size: 14px; }
   .shelf a span { margin-bottom: 14px; }

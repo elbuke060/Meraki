@@ -13,15 +13,11 @@
    estará disponible pronto.
    ========================================================= */
 window.CATALOGOS = {
-  "BECA":          "",
   "Centauro":      "",
   "Coveñas":       "",
   "eBIO Libros":   "",
-  "Global Textos": "",
   "Lumbreras":     "",
   "Macmillan":     "",
-  "McGraw Hill":   "",
-  "San Pablo":     "",
   "Ser y Educar":  "",
   "Vicens Vives":  ""
 };
