@@ -91,21 +91,44 @@
     [].forEach.call(els, function (el) { io.observe(el); });
   }
 
-  /* ---------- Inclinación suave de la foto principal ---------- */
-  function initTilt() {
-    if (!matchMedia("(hover: hover)").matches) return;
-    [].forEach.call(document.querySelectorAll(".tilt"), function (el) {
-      var base = 2, raf = 0;
-      el.addEventListener("mousemove", function (e) {
-        var r = el.getBoundingClientRect();
-        var x = (e.clientX - r.left) / r.width - 0.5, y = (e.clientY - r.top) / r.height - 0.5;
-        cancelAnimationFrame(raf);
-        raf = requestAnimationFrame(function () {
-          el.style.transform = "perspective(900px) rotate(" + base * 0.4 + "deg) rotateY(" + (x * 7).toFixed(2) + "deg) rotateX(" + (-y * 7).toFixed(2) + "deg)";
-        });
-      });
-      el.addEventListener("mouseleave", function () { cancelAnimationFrame(raf); el.style.transform = ""; });
+  /* ---------- Catálogos (lista en catalogos/catalogos.js) ---------- */
+  function initCatalogs() {
+    var grid = document.getElementById("catGrid"), empty = document.getElementById("catEmpty");
+    var list = (window.CATALOGOS || []).filter(function (c) { return c && c.archivo; });
+    if (!grid || !list.length || grid.children.length) return;
+
+    function text(tag, cls, value) {
+      var n = document.createElement(tag);
+      if (cls) n.className = cls;
+      n.textContent = value;
+      return n;
+    }
+    list.forEach(function (c) {
+      var li = document.createElement("li"), a = document.createElement("a");
+      a.href = "catalogos/" + encodeURIComponent(c.archivo);
+      a.target = "_blank";
+      a.rel = "noopener";
+      var cover = text("div", "cat-cover", c.portada ? "" : c.editorial || "Catálogo");
+      if (c.portada) {
+        var img = document.createElement("img");
+        img.src = "catalogos/" + encodeURIComponent(c.portada);
+        img.alt = "";
+        img.loading = "lazy";
+        img.onerror = function () { cover.classList.remove("has-img"); cover.textContent = c.editorial || "Catálogo"; };
+        cover.classList.add("has-img");
+        cover.appendChild(img);
+      }
+      var info = text("div", "cat-info", "");
+      info.appendChild(text("b", "", c.editorial || "Catálogo"));
+      if (c.titulo) info.appendChild(text("span", "", c.titulo));
+      info.appendChild(text("span", "cat-go", "Ver catálogo"));
+      a.appendChild(cover);
+      a.appendChild(info);
+      li.appendChild(a);
+      grid.appendChild(li);
     });
+    grid.hidden = false;
+    empty.hidden = true;
   }
 
   /* ---------- Abierto / cerrado (hora de Lima) ---------- */
@@ -158,40 +181,52 @@
     }
   }
 
-  /* ---------- Formulario → WhatsApp ---------- */
-  function initForm() {
-    var form = document.getElementById("quoteForm");
+  /* ---------- Formularios → WhatsApp ---------- */
+  function waForm(id, requiredNames, buildLines) {
+    var form = document.getElementById(id);
     if (!form) return;
+    var required = requiredNames.map(function (n) { return form.elements[n]; });
+    function val(n) { return form.elements[n].value.trim(); }
+
     form.addEventListener("submit", function (e) {
       e.preventDefault();
-      var name = form.nombre.value.trim();
-      var school = form.colegio.value.trim();
       var firstBad = null;
-      [form.nombre, form.mensaje].forEach(function (input) {
+      required.forEach(function (input) {
         var bad = !input.value.trim();
         input.closest(".field").classList.toggle("has-error", bad);
         if (bad && !firstBad) firstBad = input;
       });
       if (firstBad) { firstBad.focus(); return; }
-
-      var entrega = form.querySelector('input[name="entrega"]:checked');
-      var lines = [
-        "Hola Grupo Salazar, quiero hacer un pedido.",
-        "",
-        "Nombre: " + name,
-        school ? "Colegio: " + school : "",
-        "Nivel: " + form.nivel.value + (form.grado.value.trim() ? " · Grado: " + form.grado.value.trim() : ""),
-        "Textos: " + form.mensaje.value.trim(),
-        "Entrega: " + (entrega ? entrega.value : "Recojo en tienda")
-      ].filter(function (l, i) { return l !== "" || i === 1; });
-
-      var url = "https://wa.me/" + WA_NUMBER + "?text=" + encodeURIComponent(lines.join("\n"));
-      window.open(url, "_blank", "noopener");
+      var text = buildLines(val).filter(function (l) { return l !== null; }).join("\n");
+      window.open("https://wa.me/" + WA_NUMBER + "?text=" + encodeURIComponent(text), "_blank", "noopener");
     });
-    [form.nombre, form.mensaje].forEach(function (input) {
+    required.forEach(function (input) {
       input.addEventListener("input", function () {
         if (input.value.trim()) input.closest(".field").classList.remove("has-error");
       });
+    });
+  }
+
+  function initForms() {
+    waForm("quoteForm", ["nombre", "mensaje"], function (val) {
+      return [
+        "Hola Grupo Salazar, quiero hacer un pedido.",
+        "",
+        "Nombre: " + val("nombre"),
+        val("colegio") ? "Colegio: " + val("colegio") : null,
+        "Nivel: " + val("nivel") + (val("grado") ? " · Grado: " + val("grado") : ""),
+        "Textos: " + val("mensaje"),
+        "Entrega: " + val("entrega")
+      ];
+    });
+    waForm("schoolForm", ["colegio", "nombre", "mensaje"], function (val) {
+      return [
+        "Hola Grupo Salazar, les escribo de parte de un colegio.",
+        "",
+        "Colegio: " + val("colegio"),
+        "Nombre: " + val("nombre") + (val("cargo") ? " (" + val("cargo") + ")" : ""),
+        "Consulta: " + val("mensaje")
+      ];
     });
   }
 
@@ -204,9 +239,9 @@
     safe(initNav, "nav");
     safe(initReveal, "reveal");
     safe(initCount, "count");
-    safe(initTilt, "tilt");
+    safe(initCatalogs, "catalogs");
     safe(initStatus, "status");
-    safe(initForm, "form");
+    safe(initForms, "forms");
     safe(initYear, "year");
   }
 
