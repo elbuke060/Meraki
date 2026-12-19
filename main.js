@@ -300,17 +300,17 @@
         "Hola Grupo Salazar, quiero hacer un pedido.",
         "",
         "Nombre: " + val("nombre"),
-        val("colegio") ? "Colegio: " + val("colegio") : null,
+        val("colegio") ? "Colegio o jardín: " + val("colegio") : null,
         "Nivel: " + val("nivel") + (val("grado") ? " · Grado: " + val("grado") : ""),
         "Textos: " + val("mensaje"),
         "Entrega: " + val("entrega")
       ];
     });
-    waForm("schoolForm", ["colegio", "nombre", "mensaje"], function (val) {
+    waForm("schoolForm", ["institucion", "nombre", "mensaje"], function (val) {
       return [
-        "Hola Grupo Salazar, les escribo de parte de un colegio.",
+        "Hola Grupo Salazar, les escribo de parte de una institución educativa.",
         "",
-        "Colegio: " + val("colegio"),
+        "Institución: " + val("institucion") + " (" + val("tipo") + ")",
         "Nombre: " + val("nombre") + (val("cargo") ? " (" + val("cargo") + ")" : ""),
         "Consulta: " + val("mensaje")
       ];

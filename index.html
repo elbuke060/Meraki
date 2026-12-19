@@ -14,7 +14,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700;12..96,800&family=Figtree:wght@400;500;600&family=Caveat:wght@600&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="styles.css?v=20261219c">
+  <link rel="stylesheet" href="styles.css?v=20261219d">
   <script type="application/ld+json">
   {
     "@context": "https://schema.org",
@@ -53,7 +53,7 @@
         <a href="#comprar">Cómo pedir</a>
         <a href="#editoriales">Editoriales</a>
         <a href="#catalogos">Catálogos</a>
-        <a href="#colegios">Colegios</a>
+        <a href="#instituciones">Instituciones</a>
         <a href="#visitanos">Visítanos</a>
         <a href="#consulta" class="nav-cta">Hacer pedido</a>
       </nav>
@@ -201,21 +201,29 @@
       </div>
     </section>
 
-    <!-- ============ COLEGIOS ============ -->
-    <section class="section colegios" id="colegios">
+    <!-- ============ INSTITUCIONES EDUCATIVAS ============ -->
+    <section class="section colegios" id="instituciones">
       <div class="wrap cotiza-grid">
         <div class="cotiza-copy">
-          <p class="eyebrow eyebrow-light reveal">Para colegios</p>
-          <h2 class="h2 reveal">¿Tienes un <em>colegio</em>?</h2>
-          <p class="lead reveal">Conversemos sobre los textos para tu institución. Cuéntanos qué niveles tienen y qué están buscando, y coordinamos contigo.</p>
-          <p class="col-mail reveal">También puedes escribirnos a <a href="mailto:administrador@gsmeraki.com?subject=Consulta%20de%20un%20colegio">administrador@gsmeraki.com</a></p>
+          <p class="eyebrow eyebrow-light reveal">Jardines, colegios y más</p>
+          <h2 class="h2 reveal">¿Tienes una <em>institución</em> educativa?</h2>
+          <p class="lead reveal">Trabajamos con jardines, colegios y otras instituciones educativas. Cuéntanos qué niveles tienen y qué textos buscan, y coordinamos contigo.</p>
+          <p class="col-mail reveal">También puedes escribirnos a <a href="mailto:administrador@gsmeraki.com?subject=Consulta%20de%20una%20instituci%C3%B3n%20educativa">administrador@gsmeraki.com</a></p>
         </div>
 
         <form class="form reveal" id="schoolForm" novalidate>
           <div class="field">
-            <label for="c-school">Nombre del colegio</label>
-            <input id="c-school" name="colegio" type="text" autocomplete="organization" required>
-            <small class="err">Escribe el nombre del colegio.</small>
+            <label for="c-type">Tipo de institución</label>
+            <select id="c-type" name="tipo">
+              <option>Jardín</option>
+              <option selected>Colegio</option>
+              <option>Otra institución educativa</option>
+            </select>
+          </div>
+          <div class="field">
+            <label for="c-school">Nombre de la institución</label>
+            <input id="c-school" name="institucion" type="text" autocomplete="organization" required>
+            <small class="err">Escribe el nombre de la institución.</small>
           </div>
           <div class="field-row">
             <div class="field">
@@ -230,7 +238,7 @@
           </div>
           <div class="field">
             <label for="c-msg">¿En qué podemos ayudarte?</label>
-            <textarea id="c-msg" name="mensaje" rows="3" placeholder="Ej.: queremos conocer textos para primaria" required></textarea>
+            <textarea id="c-msg" name="mensaje" rows="3" placeholder="Ej.: queremos conocer textos para inicial" required></textarea>
             <small class="err">Cuéntanos qué necesitan.</small>
           </div>
           <button class="btn btn-primary btn-block" type="submit">Contactar por WhatsApp</button>
@@ -302,7 +310,7 @@
             <small class="err">Escribe tu nombre.</small>
           </div>
           <div class="field">
-            <label for="f-school">Colegio <span class="opt">(opcional)</span></label>
+            <label for="f-school">Colegio o jardín <span class="opt">(opcional)</span></label>
             <input id="f-school" name="colegio" type="text" placeholder="Ej.: I.E. San José">
           </div>
           <div class="field-row">
@@ -374,7 +382,7 @@
     <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm5.3 14.2c-.2.6-1.3 1.2-1.8 1.2-.5.1-1 .2-3.4-.7-2.8-1.1-4.6-4-4.8-4.2-.1-.2-1.1-1.5-1.1-2.9s.7-2 1-2.3c.2-.3.5-.3.7-.3h.5c.2 0 .4 0 .6.5l.8 2c.1.2.1.4 0 .5l-.4.6-.4.4c-.1.2-.3.3-.1.6.2.3.8 1.3 1.7 2.1 1.2 1 2.1 1.3 2.4 1.5.3.1.5.1.7-.1l.9-1.1c.2-.3.4-.2.7-.1l1.9.9c.3.1.5.2.5.3.1.2.1.7-.1 1.2Z"/></svg>
   </a>
 
-  <script defer src="catalogos/catalogos.js?v=20261219c"></script>
-  <script defer src="main.js?v=20261219c"></script>
+  <script defer src="catalogos/catalogos.js?v=20261219d"></script>
+  <script defer src="main.js?v=20261219d"></script>
 </body>
 </html>
